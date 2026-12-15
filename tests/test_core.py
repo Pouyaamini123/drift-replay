@@ -38,3 +38,73 @@ def test_predict_before_update_and_counters():
     res = run_prequential(Spy(3), array_stream(X, y))
     assert seen[:4] == ["predict", "update", "predict", "update"]
     assert res["grad_evals"] == 20 and res["max_stored_samples"] == 0
+
+
+def test_compute_gradient_matches_finite_difference():
+    """The analytical batch gradient must match the regularized objective."""
+    model = LogisticSGD(n_features=2, lr=0.1, alpha=0.03)
+    model.w = np.array([0.2, -0.4], dtype=float)
+    model.b = 0.1
+    X = np.array([[1.0, 2.0], [-1.0, 0.5], [0.3, -0.2]])
+    y = np.array([1.0, 0.0, 1.0])
+
+    gw, gb = model.compute_gradient(X, y)
+    assert model.grad_evals == len(y)
+
+    def objective(w, b):
+        z = X @ w + b
+        p = 1.0 / (1.0 + np.exp(-z))
+        p = np.clip(p, 1e-12, 1.0 - 1e-12)
+        ce = np.mean(-y * np.log(p) - (1.0 - y) * np.log(1.0 - p))
+        return ce + 0.5 * model.alpha * np.dot(w, w)
+
+    eps = 1e-6
+    numeric_gw = np.empty_like(model.w)
+    for j in range(len(model.w)):
+        w_plus, w_minus = model.w.copy(), model.w.copy()
+        w_plus[j] += eps
+        w_minus[j] -= eps
+        numeric_gw[j] = (objective(w_plus, model.b) - objective(w_minus, model.b)) / (2 * eps)
+    numeric_gb = (objective(model.w, model.b + eps) - objective(model.w, model.b - eps)) / (2 * eps)
+
+    np.testing.assert_allclose(gw, numeric_gw, rtol=1e-5, atol=1e-7)
+    assert gb == pytest.approx(numeric_gb, rel=1e-5, abs=1e-7)
+
+
+def test_batch_gradient_counter_counts_examples_not_calls():
+    model = LogisticSGD(n_features=2)
+    X = np.ones((5, 2))
+    y = np.array([0, 1, 0, 1, 1])
+    model.compute_gradient(X, y)
+    model.compute_gradient(X[:2], y[:2])
+    assert model.grad_evals == 7
+
+
+def test_prequential_hook_runs_after_prediction_before_update():
+    events = []
+
+    class Spy(LogisticSGD):
+        def predict(self, x):
+            events.append("predict")
+            return super().predict(x)
+
+        def update(self, x, y):
+            events.append("update")
+            super().update(x, y)
+
+    def hook(t, x, y, y_hat, model):
+        events.append("hook")
+
+    X = np.array([[0.0], [1.0]])
+    y = np.array([0, 1])
+    run_prequential(Spy(1), array_stream(X, y), on_step=hook)
+    assert events == ["predict", "hook", "update", "predict", "hook", "update"]
+
+
+def test_prequential_empty_stream_returns_nan_metrics_without_crashing():
+    model = LogisticSGD(n_features=2)
+    result = run_prequential(model, [])
+    assert result["n_samples"] == 0
+    assert result["grad_evals"] == 0
+    assert np.isnan(result["accuracy"])
+    assert np.isnan(result["mean_step_time_us"])
