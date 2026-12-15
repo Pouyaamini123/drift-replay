@@ -108,3 +108,45 @@ def test_prequential_empty_stream_returns_nan_metrics_without_crashing():
     assert result["grad_evals"] == 0
     assert np.isnan(result["accuracy"])
     assert np.isnan(result["mean_step_time_us"])
+
+
+def test_sliding_window_respects_memory_and_gradient_budgets():
+    from core import SlidingWindowSGD
+
+    model = SlidingWindowSGD(2, memory_size=5, batch_size=3, seed=7)
+    for i in range(12):
+        model.update(np.array([float(i), 1.0]), i % 2)
+    assert model.stored_samples() == 5
+    assert model.grad_evals == sum(min(3, i + 1) for i in range(12))
+
+
+def test_reservoir_replay_respects_memory_and_gradient_budgets():
+    from core import ReservoirReplaySGD
+
+    model = ReservoirReplaySGD(2, memory_size=4, batch_size=2, seed=11)
+    for i in range(20):
+        model.update(np.array([float(i), 1.0]), i % 2)
+    assert model.stored_samples() == 4
+    assert model.grad_evals == sum(min(2, i + 1) for i in range(20))
+    assert model._seen == 20
+
+
+def test_memory_baselines_use_partial_batch_during_warmup():
+    from core import ReservoirReplaySGD, SlidingWindowSGD
+
+    for model_type in (SlidingWindowSGD, ReservoirReplaySGD):
+        model = model_type(1, memory_size=10, batch_size=4, seed=0)
+        model.update(np.array([1.0]), 1)
+        assert model.grad_evals == 1
+        model.update(np.array([2.0]), 0)
+        assert model.grad_evals == 3
+
+
+def test_memory_baselines_reject_nonpositive_sizes():
+    from core import ReservoirReplaySGD, SlidingWindowSGD
+
+    for model_type in (SlidingWindowSGD, ReservoirReplaySGD):
+        with pytest.raises(ValueError):
+            model_type(2, memory_size=0)
+        with pytest.raises(ValueError):
+            model_type(2, batch_size=0)
