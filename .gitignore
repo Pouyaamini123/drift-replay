@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+# Raw data and the held-out tail must never be committed (see README).
+data/raw/
+data/*.csv
+data/*.arff
+data/heldout*
+# Keep saved results (CSV/JSON) tracked; ignore large temporary files only.
+results/tmp/
