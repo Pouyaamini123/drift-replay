@@ -1,0 +1,87 @@
+{
+  "source": "OpenML 151",
+  "dev_fraction": 0.8,
+  "dev_rows": 36249,
+  "dev_pairs": 36248,
+  "lr": 0.05,
+  "alpha": 0.0001,
+  "river": "0.22.0",
+  "table3": [
+    {
+      "model": "Always DOWN",
+      "phase1_full_accuracy": 0.5755,
+      "dev_pairs": 36248,
+      "dev_raw_accuracy": 0.5821286691679541,
+      "dev_raw_macro_f1": 0.36794015588763535,
+      "dev_cyclic_accuracy": 0.5821286691679541,
+      "dev_cyclic_macro_f1": 0.36794015588763535,
+      "accuracy_change_pp": 0.0
+    },
+    {
+      "model": "Gaussian NB",
+      "phase1_full_accuracy": 0.7312,
+      "dev_pairs": 36248,
+      "dev_raw_accuracy": 0.6787960715073935,
+      "dev_raw_macro_f1": 0.6268269808212923,
+      "dev_cyclic_accuracy": 0.6819410726109026,
+      "dev_cyclic_macro_f1": 0.6348849055535324,
+      "accuracy_change_pp": 0.31450011035091263
+    },
+    {
+      "model": "Hoeffding Tree",
+      "phase1_full_accuracy": 0.7633,
+      "dev_pairs": 36248,
+      "dev_raw_accuracy": 0.730936879276098,
+      "dev_raw_macro_f1": 0.7129951148279143,
+      "dev_cyclic_accuracy": 0.736068196866034,
+      "dev_cyclic_macro_f1": 0.7153053003015288,
+      "accuracy_change_pp": 0.5131317589936013
+    },
+    {
+      "model": "Logistic SGD",
+      "phase1_full_accuracy": 0.8223,
+      "dev_pairs": 36248,
+      "dev_raw_accuracy": 0.7815051864930479,
+      "dev_raw_macro_f1": 0.7736370174092437,
+      "dev_cyclic_accuracy": 0.7331990730523064,
+      "dev_cyclic_macro_f1": 0.7200949783925902,
+      "accuracy_change_pp": -4.830611344074153
+    },
+    {
+      "model": "Persistence",
+      "phase1_full_accuracy": 0.8533,
+      "dev_pairs": 36248,
+      "dev_raw_accuracy": 0.8545299050982124,
+      "dev_raw_macro_f1": 0.8504976148244936,
+      "dev_cyclic_accuracy": 0.8545299050982124,
+      "dev_cyclic_macro_f1": 0.8504976148244936,
+      "accuracy_change_pp": 0.0
+    }
+  ],
+  "cyclic_logistic": {
+    "warmup_pairs": 5000,
+    "evaluated_pairs": 31248,
+    "window_pairs": 500,
+    "frozen": {
+      "accuracy": 0.5782130056323604,
+      "predicted_up": 20,
+      "macro_f1": 0.3677763547176735
+    },
+    "online": {
+      "accuracy": 0.7422875064004096,
+      "predicted_up": 11807,
+      "macro_f1": 0.7315802454237298
+    },
+    "persistence": {
+      "accuracy": 0.856694828469022,
+      "predicted_up": 13200,
+      "macro_f1": 0.8531603602514506
+    },
+    "actual_up": 13200,
+    "post_warmup_updates": {
+      "frozen": 0,
+      "online": 31248
+    },
+    "online_minus_frozen_pp": 16.40745007680492
+  }
+}
