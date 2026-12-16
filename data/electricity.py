@@ -53,8 +53,10 @@ def _read_prefix(path, stop):
     return pd.DataFrame(rows, columns=names)
 
 
-def load_electricity(path=DEFAULT_PATH, *, dev_fraction=DEFAULT_DEV_FRACTION):
-    """Load the chronological dev prefix as X (n, 9), y (n,). No target shift here."""
+def load_electricity(path=DEFAULT_PATH, *, dev_fraction=DEFAULT_DEV_FRACTION, encoding="cyclic"):
+    """Return dev rows and unshifted labels. Use 'raw' for the 7-column M2 control."""
+    if encoding not in ("raw", "cyclic"):
+        raise ValueError("encoding must be 'raw' or 'cyclic'")
     frame = _read_prefix(path, split_index(N_ROWS, dev_fraction))
     values = frame[["day", "period", *MARKET]].to_numpy(dtype=float)
     if not np.isfinite(values).all():
@@ -73,9 +75,11 @@ def load_electricity(path=DEFAULT_PATH, *, dev_fraction=DEFAULT_DEV_FRACTION):
     clock = (day - 1) * 48 + slots
     if np.any(np.diff(clock) % (7 * 48) != 1):
         raise ValueError("Expected consecutive half-hour rows in source order")
-    d = 2 * np.pi * day / 7
-    p = 2 * np.pi * (slots + 1) / 48
-    X = np.column_stack((np.sin(d), np.cos(d), np.sin(p), np.cos(p), values[:, 2:]))
+    X = values
+    if encoding == "cyclic":
+        d = 2 * np.pi * day / 7
+        p = 2 * np.pi * (slots + 1) / 48
+        X = np.column_stack((np.sin(d), np.cos(d), np.sin(p), np.cos(p), values[:, 2:]))
     labels = frame["class"].str.strip().str.upper().map({"UP": 1, "DOWN": 0})
     if labels.isna().any():
         raise ValueError("Class must be UP or DOWN")
