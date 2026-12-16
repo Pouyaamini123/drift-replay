@@ -1,21 +1,29 @@
-"""Thin wrapper around river's ADWIN, fed with the 0/1 error of the prediction.
+﻿"""Thin wrapper around river's ADWIN, fed with the 0/1 prediction error.
 
-ADWIN is an active detector: it sees only the error stream, never the features.
+ADWIN receives only prediction errors, never the input features.
 """
 from river import drift
 
 
 class ADWINMonitor:
-    """Feeds 0/1 errors to river's ADWIN and records the step of every alarm."""
+    """Feed binary prediction errors to ADWIN and record detected changes."""
 
     def __init__(self, delta: float = 0.002, clock: int = 32):
         self.detector = drift.ADWIN(delta=delta, clock=clock)
         self.alarms: list[int] = []
 
     def update(self, t: int, error: int) -> bool:
-        """Add the error of step t. Returns True if ADWIN signalled a change at t."""
-        self.detector.update(int(error))
+        """Add one prediction error and return whether ADWIN detected drift."""
+        if not isinstance(t, int) or isinstance(t, bool) or t < 0:
+            raise ValueError("t must be a non-negative integer")
+
+        if error not in (0, 1) or isinstance(error, bool):
+            raise ValueError("error must be 0 or 1")
+
+        self.detector.update(error)
         fired = bool(self.detector.drift_detected)
+
         if fired:
             self.alarms.append(t)
+
         return fired
