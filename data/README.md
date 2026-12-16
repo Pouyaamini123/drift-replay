@@ -92,3 +92,36 @@ A difference in accuracy alone cannot establish concept drift or recurrence.
 
 Only aggregate results should be committed. Keep the source in the ignored
 `data/raw/` directory.
+
+## M3 • Victoria features and persistence
+
+Run from the root with the same M1 input and the default development split.
+
+```bash
+python -m pytest -q data/test_m3.py
+python -m data.run_m3
+```
+
+For CSV, add `--path data/raw/electricity.csv`. To place all four M3 outputs
+elsewhere, add `--out results/tmp/m3`. The analysis loads only the dev prefix,
+preserves file order and keeps the original row numbers (starting at 1).
+
+- `victoria_analysis.csv` reports distinct counts, means, population standard
+  deviations, minima and maxima on either side of row 17,424. First change
+  is measured independently for each feature against its first recorded value.
+- `persistence_results.csv` reports accuracy, binary macro F1 and transition
+  counts. Each prediction copies the current label to predict the next.
+  A DOWN to UP transition is an error. Both F1 classes are included even
+  if one is absent, with undefined scores set to zero.
+- `m3_summary.json` records the boundary check, the accuracy difference in
+  percentage points, and the same aggregate persistence scores.
+- `victoria_features.png` shows disjoint 48-row means and 336-pair accuracies.
+  Windows restart in each segment. Only the plot omits incomplete windows.
+
+The prefix includes rows 1–17,424. The suffix starts at row 17,425. Segment
+scores require both rows in the same segment. The transition from row 17,424
+to row 17,425 contributes once to the full dev score and to neither segment.
+Use the same suffix convention for a direct M4 comparison. A simultaneous
+change in these inputs does not establish a change in the conditional label
+distribution. Persistence uses only the last label, so its accuracy measures
+how frequently labels repeat.
