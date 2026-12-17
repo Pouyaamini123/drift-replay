@@ -1,0 +1,118 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% فایل مستقل فارسی با XeLaTeX و بدون نیاز به فایل فونت همراه
+% شماره‌های بخش‌های گزارش گروه فقط در توضیحات فایل آمده‌اند.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=18mm,top=15mm,bottom=15mm]{geometry}
+\usepackage{fontspec}
+\usepackage{booktabs}
+\usepackage{array}
+\pagestyle{empty}
+\linespread{1.14}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+
+% Persian, Latin and digits are typeset in separate runs.
+\setmainfont{Latin Modern Sans}
+\IfFontExistsTF{Noto Sans Arabic}
+  {\newfontfamily\faFont[Script=Arabic]{Noto Sans Arabic}}
+  {\IfFontExistsTF{Vazirmatn}
+    {\newfontfamily\faFont[Script=Arabic]{Vazirmatn}}
+    {\IfFontExistsTF{Tahoma}
+      {\newfontfamily\faFont[Script=Arabic]{Tahoma}}
+      {\newfontfamily\faFont[Script=Arabic]{Amiri}}}}
+\IfFontExistsTF{DejaVu Sans}
+  {\newfontfamily\digFont[Scale=0.94]{DejaVu Sans}}
+  {\let\digFont\faFont}
+
+% XeTeX's native directions keep Latin names and Persian decimals intact.
+\TeXXeTstate=1
+\newcommand{\en}[1]{\mbox{\beginL\rmfamily #1\endL}}
+\newcommand{\faNum}[1]{\mbox{\beginL\digFont #1\endL}}
+\newcommand{\faCell}[1]{\mbox{\beginR\faFont #1\endR}}
+\newcommand{\faPar}[1]{%
+  \par\begingroup\faFont\parfillskip=0pt
+  \noindent\beginR #1\unskip\nobreak\hfill\endR\par\endgroup}
+\newcommand{\faTitle}[1]{%
+  \par\addvspace{7pt}{\large\bfseries\faPar{#1}}\nopagebreak}
+
+\begin{document}
+{\small\faCell{مهدی رضائی}\hfill
+\faCell{فاز دوم}\quad\textbar\quad\faCell{پروژهٔ یادگیری ماشین}\par}
+\vspace{2pt}\hrule
+
+
+% Section 2.2
+
+\faTitle{داده‌های بازار برق و آماده‌سازی جریان}
+
+\faPar{مجموعهٔ \en{Electricity} با شناسهٔ \faNum{۱۵۱} در \en{OpenML} شامل \faNum{۴۵٬۳۱۲} مشاهده با
+فاصلهٔ نیم‌ساعت است. هدف این است که با اطلاعات گام جاری، برچسب نیم‌ساعت بعد را پیش‌بینی کنیم. دو برچسب
+ممکن \en{UP} و \en{DOWN} هستند. چون ستون تاریخ همیشه صعودی نیست، آن را از ورودی مدل حذف کردیم و ترتیب
+فایل را حفظ کردیم. پیوستگی زمانی ردیف‌ها را با روز هفته و بازهٔ نیم‌ساعته بررسی کردیم.}
+
+\faPar{\textbf{تقسیم زمانی و جلوگیری از نشت.} پیش از ساخت زوج‌های ورودی و هدف، \faNum{۸۰٪} ابتدایی
+جریان را به توسعه اختصاص دادیم. برنامه فقط \faNum{۳۶٬۲۴۹} ردیف نخست را خواند و \faNum{۹٬۰۶۳} ردیف
+پایانی را کنار گذاشت. با جفت کردن ویژگی‌های هر ردیف و برچسب ردیف بعد، \faNum{۳۶٬۲۴۸} زوج ساختیم. مدل
+در هر گام ابتدا پیش‌بینی کرد و پس از ثبت آن، برچسب هدف را برای به‌روزرسانی دریافت کرد.}
+
+\faPar{\textbf{رمزگذاری زمان.} روز هفته و بازهٔ نیم‌ساعته را به‌ترتیب با دوره‌های \faNum{۷} و
+\faNum{۴۸} به مؤلفه‌های سینوسی و کسینوسی تبدیل کردیم تا ابتدا و انتهای هر چرخه در فضای ویژگی به هم
+نزدیک باشند. این چهار مؤلفه همراه با قیمت و تقاضای برق در نیو ساوت ولز و ویکتوریا و میزان انتقال برق،
+\faNum{۹} ویژگی ورودی مدل را تشکیل دادند.}
+
+\faPar{\textbf{مرز ویکتوریا.} قیمت و تقاضای ویکتوریا و میزان انتقال برق در \faNum{۱۷٬۴۲۴} ردیف نخست
+ثابت بودند. هر سه متغیر نخستین بار در ردیف \faNum{۱۷٬۴۲۵} تغییر کردند. عملکرد مدل‌ها را پس از این مرز
+نیز جداگانه سنجیدیم. تغییر این سه ویژگی به‌تنهایی وقوع تغییر مفهوم را اثبات نمی‌کند.}
+
+% Section 5.4
+
+\faTitle{نتایج پیش‌بینی روی جریان \en{Electricity}}
+
+\faPar{در هر دو بازه، روش تکرار آخرین برچسب یا \en{Persistence} بالاترین دقت و \en{Macro-F1} را داشت.
+در میان مدل‌های یادگیرنده، نسخهٔ تقریبی \en{SAM-kNN} با ظرفیت \faNum{۵۰} نمونه در حافظهٔ کوتاه‌مدت و
+\faNum{۹۵۰} نمونه در حافظهٔ بلندمدت بهترین نتیجه را گرفت.}
+
+\par\begingroup
+\centering
+\renewcommand{\arraystretch}{1.09}
+\setlength{\tabcolsep}{6pt}
+% Columns are written from left to right. The method is on the right.
+\begin{tabular}{@{}*{4}{>{\centering\arraybackslash}m{0.159\linewidth}}r@{}}
+\toprule
+\multicolumn{2}{c}{\faCell{\textbf{پس از مرز ویکتوریا}}} &
+\multicolumn{2}{c}{\faCell{\textbf{کل بخش توسعه}}} &
+\faCell{\textbf{روش}} \\
+\cmidrule(lr){1-2}\cmidrule(lr){3-4}
+\en{Macro-F1} & \faCell{دقت} & \en{Macro-F1} & \faCell{دقت} & \\
+\midrule
+\faNum{۰٫۸۵۸۰} & \faNum{۸۶٫۳۶٪} & \faNum{۰٫۸۵۰۵} & \faNum{۸۵٫۴۵٪} & \en{Persistence} \\
+\faNum{۰٫۸۱۶۰} & \faNum{۸۲٫۴۹٪} & \faNum{۰٫۸۱۶۱} & \faNum{۸۲٫۲۲٪} & \faCell{تقریبی}\enspace\en{SAM-kNN} \\
+\faNum{۰٫۷۳۴۷} & \faNum{۷۵٫۱۱٪} & \faNum{۰٫۷۲۰۱} & \faNum{۷۳٫۳۲٪} & \en{Logistic SGD} \\
+\faNum{۰٫۶۵۱۹} & \faNum{۶۷٫۵۰٪} & \faNum{۰٫۶۴۳۸} & \faNum{۶۶٫۳۴٪} & \en{Sliding Window} \\
+\faNum{۰٫۶۳۵۷} & \faNum{۶۷٫۴۳٪} & \faNum{۰٫۶۲۱۳} & \faNum{۶۶٫۰۱٪} & \en{Reservoir Replay} \\
+\bottomrule
+\end{tabular}\par
+\endgroup
+
+\faPar{نتایج کل بخش توسعه شامل \faNum{۳۶٬۲۴۸} پیش‌بینی است. برای ارزیابی پس از مرز، از همان اجرا
+\faNum{۱۸٬۸۲۵} پیش‌بینی را انتخاب کردیم که هدفشان در ردیف \faNum{۱۷٬۴۲۵} یا پس از آن بود. اگر ورودی و
+هدف هر دو پس از مرز باشند، یک زوج حذف می‌شود و دقت تکرار آخرین برچسب به \faNum{۸۶٫۳۷٪} می‌رسد.}
+
+\faPar{\textbf{چرا تکرار برچسب پیش افتاد؟} در \faNum{۳۰٬۹۷۵} گام، برچسب ثابت ماند. مدل \en{SAM-kNN} از
+میان \faNum{۵٬۲۷۳} تغییر برچسب، \faNum{۹۳۴} تغییر را درست پیش‌بینی کرد، اما در \faNum{۲٬۱۰۵} گام با
+برچسب ثابت خطا کرد. در مجموع این مدل \faNum{۱٬۱۷۱} خطا بیشتر از روش تکرار داشت.}
+
+\faPar{\textbf{اثر رمزگذاری و یادگیری برخط.} در بازاجرای جدول \faNum{۳} فاز اول، دقت لجستیک با تبدیل
+زمان از حالت خام به چرخه‌ای از \faNum{۷۸٫۱۵٪} به \faNum{۷۳٫۳۲٪} کاهش یافت. در آزمایشی جداگانه، پس از
+آموزش مشترک روی \faNum{۵٬۰۰۰} زوج اول، دقت لجستیک چرخه‌ای روی \faNum{۳۱٬۲۴۸} زوج باقی‌مانده با وزن‌های
+ثابت \faNum{۵۷٫۸۲٪} و با به‌روزرسانی برخط \faNum{۷۴٫۲۳٪} بود. با وجود بهبود \faNum{۱۶٫۴۱} واحد درصدی،
+دقت مدل همچنان از دقت تکرار برچسب در همان بازه، یعنی \faNum{۸۵٫۶۷٪}، کمتر بود.}
+
+\faPar{\textbf{هزینه و محدودیت آزمایش.} این نتایج مربوط به یک اجرا روی بخش توسعه با بذر تصادفی صفر
+است. با سقف حافظهٔ \faNum{۱٬۰۰۰} نمونه، پنجرهٔ لغزان و بازپخش مخزنی هر کدام \faNum{۱٬۱۵۹٬۴۴۰} بار
+گرادیان را محاسبه کردند. لجستیک بدون حافظه \faNum{۳۶٬۲۴۸} بار این کار را انجام داد. بنابراین هزینهٔ
+محاسباتی روش‌ها برابر نبود.}
+
+\end{document}
