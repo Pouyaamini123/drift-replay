@@ -125,3 +125,61 @@ Use the same suffix convention for a direct M4 comparison. A simultaneous
 change in these inputs does not establish a change in the conditional label
 distribution. Persistence uses only the last label, so its accuracy measures
 how frequently labels repeat.
+
+## M4 • Integrated Electricity baselines
+
+Use the repository root, the original M1 source and the committed M2/M3
+reference CSVs. No external download occurs during a run. The reference
+environment used Python 3.12 and River 0.22.0.
+
+```bash
+python -m pytest -q
+python -m data.run_m4
+```
+
+For CSV add `--path data/raw/electricity.csv`. For a separate run add
+`--out results/tmp/m4`. Expect the approximate nearest-neighbor method
+to take longer than SGD. Each progress message starts one model run.
+
+### Protocol
+
+All methods use the same nine cyclic features and ordered 80% dev prefix.
+The shared core evaluates one step ahead and records a prediction before
+each update. The team experiment factory and classification metrics are
+reused. The shared runner sets approximate SAM-kNN to STM 50 and LTM 950,
+overriding the classifier defaults of 200 and 800. Each uses 5 neighbors.
+The stochastic baselines use the configured seed (0). This is one real
+stream, with no synthetic repeats, known drift times or held-out scoring.
+
+| Score group | Pairs | First input and target rows | Model history |
+|---|---:|---|---|
+| all_dev | 36,248 | 1 to 2 | From row 1 |
+| after_victoria | 18,825 | 17,424 to 17,425 | Continues from row 1, same as eval |
+| suffix_continuous | 18,824 | 17,425 to 17,426 | Continues from row 1, M3 boundary |
+| suffix_reset | 18,824 | 17,425 to 17,426 | Fresh instance, starts at row 17,425 |
+
+Row numbers start at 1. Use the first two groups for the team table.
+Compare the last two to isolate the effect of prior training on identical
+targets. For direct comparison with M3, use the groups with 18,824 pairs.
+The two continuous subsets reuse predictions and do not train again.
+
+### Outputs in results/electricity/m4/
+
+- `scores.csv` contains accuracy, binary macro F1 and a breakdown by whether
+  the next label switches or repeats. Switches are identified after scoring.
+  Persistence misses all switches and gets every repeat right. A model beats
+  it exactly when correct_on_switch exceeds errors_on_repeat.
+- `costs.csv` contains counters and mean microseconds per step from the two
+  actual runs per model. Compare times on the same machine. Memory counts
+  retained training examples, excluding scalar state such as the last label.
+  SAM-kNN counts an example twice while held in both stores.
+- `m4_summary.json` includes the settings, software versions, aggregate metrics,
+  and checks against M2 cyclic SGD and persistence and M3 persistence.
+- `comparison.png` plots the full stream and the team's post-boundary scores.
+
+The capacity is 1,000 stored examples. Window and replay evaluate gradients
+on min(steps seen, 32) examples at each step. Memoryless SGD uses one, and
+persistence and SAM-kNN use none. Different gradient counts mean the five
+methods do not have equal computational cost. ADWIN is an error monitor and
+is excluded from the real-data classifier comparison. The Victoria boundary
+is a data-quality split, not a confirmed drift event.
