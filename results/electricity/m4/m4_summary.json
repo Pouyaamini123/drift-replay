@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "dataset": "OpenML 151 Electricity",
+    "dev_fraction": 0.8,
+    "boundary_rows": 17424,
+    "features": "M1 cyclic",
+    "seed": 0,
+    "lr": 0.05,
+    "alpha": 0.0001,
+    "memory_capacity": 1000,
+    "batch_size": 32,
+    "samknn": {
+      "approximate": true,
+      "stm": 50,
+      "ltm": 950
+    },
+    "versions": {
+      "python": "3.10.11",
+      "river": "0.22.0",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3"
+    },
+    "segments": {
+      "all_dev": "All within-dev pairs",
+      "after_victoria": "Continuous, target row > 17424 (team definition)",
+      "suffix_continuous": "Continuous, both rows > 17424 (M3 definition)",
+      "suffix_reset": "Fresh model, both rows > 17424"
+    }
+  },
+  "checks": {
+    "m2_persistence_accuracy": true,
+    "m2_sgd_accuracy": true,
+    "m3_all_dev_accuracy": true,
+    "m3_suffix_continuous_accuracy": true,
+    "m3_suffix_reset_accuracy": true,
+    "m2_persistence_macro_f1": true,
+    "m2_sgd_macro_f1": true,
+    "m3_all_dev_macro_f1": true,
+    "m3_suffix_continuous_macro_f1": true,
+    "m3_suffix_reset_macro_f1": true
+  },
+  "scores": [
+    {
+      "method": "persistence",
+      "segment": "all_dev",
+      "pairs": 36248,
+      "accuracy": 0.8545299050982124,
+      "macro_f1": 0.8504976148244936,
+      "switches": 5273,
+      "correct_on_switch": 0,
+      "errors_on_repeat": 0,
+      "switch_accuracy": 0.0,
+      "repeat_accuracy": 1.0
+    },
+    {
+      "method": "persistence",
+      "segment": "after_victoria",
+      "pairs": 18825,
+      "accuracy": 0.8636387782204515,
+      "macro_f1": 0.8580166196839366,
+      "switches": 2567,
+      "correct_on_switch": 0,
+      "errors_on_repeat": 0,
+      "switch_accuracy": 0.0,
+      "repeat_accuracy": 1.0
+    },
+    {
+      "method": "persistence",
+      "segment": "suffix_continuous",
+      "pairs": 18824,
+      "accuracy": 0.8636846578835529,
+      "macro_f1": 0.8580637691829984,
+      "switches": 2566,
+      "correct_on_switch": 0,
+      "errors_on_repeat": 0,
+      "switch_accuracy": 0.0,
+      "repeat_accuracy": 1.0
+    },
+    {
+      "method": "persistence",
+      "segment": "suffix_reset",
+      "pairs": 18824,
+      "accuracy": 0.8636846578835529,
+      "macro_f1": 0.8580637691829984,
+      "switches": 2566,
+      "correct_on_switch": 0,
+      "errors_on_repeat": 0,
+      "switch_accuracy": 0.0,
+      "repeat_accuracy": 1.0
+    },
+    {
+      "method": "sgd",
+      "segment": "all_dev",
+      "pairs": 36248,
+      "accuracy": 0.7331990730523064,
+      "macro_f1": 0.7200949783925902,
+      "switches": 5273,
+      "correct_on_switch": 2129,
+      "errors_on_repeat": 6527,
+      "switch_accuracy": 0.4037549781907832,
+      "repeat_accuracy": 0.7892816787732042
+    },
+    {
+      "method": "sgd",
+      "segment": "after_victoria",
+      "pairs": 18825,
+      "accuracy": 0.751128818061089,
+      "macro_f1": 0.7347341318367542,
+      "switches": 2567,
+      "correct_on_switch": 1022,
+      "errors_on_repeat": 3140,
+      "switch_accuracy": 0.39813011297234124,
+      "repeat_accuracy": 0.8068643129536228
+    },
+    {
+      "method": "sgd",
+      "segment": "suffix_continuous",
+      "pairs": 18824,
+      "accuracy": 0.7511155971100723,
+      "macro_f1": 0.7347256512473073,
+      "switches": 2566,
+      "correct_on_switch": 1021,
+      "errors_on_repeat": 3140,
+      "switch_accuracy": 0.39789555728760717,
+      "repeat_accuracy": 0.8068643129536228
+    },
+    {
+      "method": "sgd",
+      "segment": "suffix_reset",
+      "pairs": 18824,
+      "accuracy": 0.7396408839779005,
+      "macro_f1": 0.7212996705508141,
+      "switches": 2566,
+      "correct_on_switch": 1034,
+      "errors_on_repeat": 3369,
+      "switch_accuracy": 0.4029618082618862,
+      "repeat_accuracy": 0.7927789395989666
+    },
+    {
+      "method": "sliding_window",
+      "segment": "all_dev",
+      "pairs": 36248,
+      "accuracy": 0.6634021187375855,
+      "macro_f1": 0.6437820479588128,
+      "switches": 5273,
+      "correct_on_switch": 2503,
+      "errors_on_repeat": 9431,
+      "switch_accuracy": 0.4746823440166888,
+      "repeat_accuracy": 0.6955286521388216
+    },
+    {
+      "method": "sliding_window",
+      "segment": "after_victoria",
+      "pairs": 18825,
+      "accuracy": 0.6749535192563081,
+      "macro_f1": 0.6519461367900367,
+      "switches": 2567,
+      "correct_on_switch": 1212,
+      "errors_on_repeat": 4764,
+      "switch_accuracy": 0.4721464744838333,
+      "repeat_accuracy": 0.7069750276786813
+    },
+    {
+      "method": "sliding_window",
+      "segment": "suffix_continuous",
+      "pairs": 18824,
+      "accuracy": 0.6749362515937102,
+      "macro_f1": 0.6519352097095839,
+      "switches": 2566,
+      "correct_on_switch": 1211,
+      "errors_on_repeat": 4764,
+      "switch_accuracy": 0.4719407638347623,
+      "repeat_accuracy": 0.7069750276786813
+    },
+    {
+      "method": "sliding_window",
+      "segment": "suffix_reset",
+      "pairs": 18824,
+      "accuracy": 0.6744050148746281,
+      "macro_f1": 0.6509563830168141,
+      "switches": 2566,
+      "correct_on_switch": 1237,
+      "errors_on_repeat": 4800,
+      "switch_accuracy": 0.4820732657833203,
+      "repeat_accuracy": 0.7047607331775126
+    },
+    {
+      "method": "reservoir_replay",
+      "segment": "all_dev",
+      "pairs": 36248,
+      "accuracy": 0.6600640035312293,
+      "macro_f1": 0.6213382294214546,
+      "switches": 5273,
+      "correct_on_switch": 2475,
+      "errors_on_repeat": 9524,
+      "switch_accuracy": 0.4693722738479044,
+      "repeat_accuracy": 0.6925262308313156
+    },
+    {
+      "method": "reservoir_replay",
+      "segment": "after_victoria",
+      "pairs": 18825,
+      "accuracy": 0.674316069057105,
+      "macro_f1": 0.6357422324273412,
+      "switches": 2567,
+      "correct_on_switch": 1208,
+      "errors_on_repeat": 4772,
+      "switch_accuracy": 0.47058823529411764,
+      "repeat_accuracy": 0.7064829622339771
+    },
+    {
+      "method": "reservoir_replay",
+      "segment": "suffix_continuous",
+      "pairs": 18824,
+      "accuracy": 0.6742987675308117,
+      "macro_f1": 0.6357323834708954,
+      "switches": 2566,
+      "correct_on_switch": 1207,
+      "errors_on_repeat": 4772,
+      "switch_accuracy": 0.47038191738113794,
+      "repeat_accuracy": 0.7064829622339771
+    },
+    {
+      "method": "reservoir_replay",
+      "segment": "suffix_reset",
+      "pairs": 18824,
+      "accuracy": 0.6531024224394391,
+      "macro_f1": 0.611891018676546,
+      "switches": 2566,
+      "correct_on_switch": 1216,
+      "errors_on_repeat": 5180,
+      "switch_accuracy": 0.47388932190179267,
+      "repeat_accuracy": 0.6813876245540657
+    },
+    {
+      "method": "samknn",
+      "segment": "all_dev",
+      "pairs": 36248,
+      "accuracy": 0.8222246744647981,
+      "macro_f1": 0.8161479259373658,
+      "switches": 5273,
+      "correct_on_switch": 934,
+      "errors_on_repeat": 2105,
+      "switch_accuracy": 0.177128769201593,
+      "repeat_accuracy": 0.932041969330105
+    },
+    {
+      "method": "samknn",
+      "segment": "after_victoria",
+      "pairs": 18825,
+      "accuracy": 0.8249136786188579,
+      "macro_f1": 0.8159654978790676,
+      "switches": 2567,
+      "correct_on_switch": 478,
+      "errors_on_repeat": 1207,
+      "switch_accuracy": 0.18620958317101674,
+      "repeat_accuracy": 0.9257596260302621
+    },
+    {
+      "method": "samknn",
+      "segment": "suffix_continuous",
+      "pairs": 18824,
+      "accuracy": 0.8249043773905652,
+      "macro_f1": 0.8159592536882868,
+      "switches": 2566,
+      "correct_on_switch": 477,
+      "errors_on_repeat": 1207,
+      "switch_accuracy": 0.18589243959469992,
+      "repeat_accuracy": 0.9257596260302621
+    },
+    {
+      "method": "samknn",
+      "segment": "suffix_reset",
+      "pairs": 18824,
+      "accuracy": 0.8249043773905652,
+      "macro_f1": 0.8159411186290457,
+      "switches": 2566,
+      "correct_on_switch": 469,
+      "errors_on_repeat": 1199,
+      "switch_accuracy": 0.18277474668745128,
+      "repeat_accuracy": 0.9262516914749662
+    }
+  ],
+  "costs": [
+    {
+      "method": "persistence",
+      "run": "all_dev",
+      "n_samples": 36248,
+      "max_stored_samples": 0,
+      "grad_evals": 0,
+      "mean_step_time_us": 0.4606681822706291
+    },
+    {
+      "method": "persistence",
+      "run": "suffix_reset",
+      "n_samples": 18824,
+      "max_stored_samples": 0,
+      "grad_evals": 0,
+      "mean_step_time_us": 0.4543773670502908
+    },
+    {
+      "method": "sgd",
+      "run": "all_dev",
+      "n_samples": 36248,
+      "max_stored_samples": 0,
+      "grad_evals": 36248,
+      "mean_step_time_us": 17.419537619278298
+    },
+    {
+      "method": "sgd",
+      "run": "suffix_reset",
+      "n_samples": 18824,
+      "max_stored_samples": 0,
+      "grad_evals": 18824,
+      "mean_step_time_us": 17.681773248130277
+    },
+    {
+      "method": "sliding_window",
+      "run": "all_dev",
+      "n_samples": 36248,
+      "max_stored_samples": 1000,
+      "grad_evals": 1159440,
+      "mean_step_time_us": 47.0346557208703
+    },
+    {
+      "method": "sliding_window",
+      "run": "suffix_reset",
+      "n_samples": 18824,
+      "max_stored_samples": 1000,
+      "grad_evals": 601872,
+      "mean_step_time_us": 46.00357517179371
+    },
+    {
+      "method": "reservoir_replay",
+      "run": "all_dev",
+      "n_samples": 36248,
+      "max_stored_samples": 1000,
+      "grad_evals": 1159440,
+      "mean_step_time_us": 47.342308525308624
+    },
+    {
+      "method": "reservoir_replay",
+      "run": "suffix_reset",
+      "n_samples": 18824,
+      "max_stored_samples": 1000,
+      "grad_evals": 601872,
+      "mean_step_time_us": 47.21073108840329
+    },
+    {
+      "method": "samknn",
+      "run": "all_dev",
+      "n_samples": 36248,
+      "max_stored_samples": 1000,
+      "grad_evals": 0,
+      "mean_step_time_us": 1896.0249834655767
+    },
+    {
+      "method": "samknn",
+      "run": "suffix_reset",
+      "n_samples": 18824,
+      "max_stored_samples": 1000,
+      "grad_evals": 0,
+      "mean_step_time_us": 4132.694740768022
+    }
+  ]
+}
