@@ -9,3 +9,5 @@ data/*.arff
 data/heldout*
 # Keep saved results (CSV/JSON) tracked; ignore large temporary files only.
 results/tmp/
+
+.venv-p6/

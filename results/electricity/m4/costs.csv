@@ -1,0 +1,11 @@
+method,run,n_samples,max_stored_samples,grad_evals,mean_step_time_us
+persistence,all_dev,36248,0,0,0.4607
+persistence,suffix_reset,18824,0,0,0.4544
+sgd,all_dev,36248,0,36248,17.4195
+sgd,suffix_reset,18824,0,18824,17.6818
+sliding_window,all_dev,36248,1000,1159440,47.0347
+sliding_window,suffix_reset,18824,1000,601872,46.0036
+reservoir_replay,all_dev,36248,1000,1159440,47.3423
+reservoir_replay,suffix_reset,18824,1000,601872,47.2107
+samknn,all_dev,36248,1000,0,1896.0250
+samknn,suffix_reset,18824,1000,0,4132.6947
