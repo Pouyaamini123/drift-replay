@@ -7,13 +7,12 @@ python -m eval.run_experiments --methods sgd --n-seeds 1 --n-per-block 250
 python -m eval.run_experiments
 ```
 
-The first command works with the initial core on `main`. The default comparison
-uses the no-memory logistic SGD, Sliding Window and Reservoir Replay. The two
-memory-based models require Pouya's `core/baselines.py`. After integrating
-Sepehr's code, include SAM-kNN and the ADWIN error monitor with:
+The first command is a quick check. The default comparison uses the no-memory
+logistic SGD, Sliding Window and Reservoir Replay. For the complete Phase 2
+synthetic comparison, include SAM-kNN and the ADWIN error monitor:
 
 ```bash
-python -m eval.run_experiments --methods sgd sliding_window reservoir_replay samknn adwin
+python -m eval.run_experiments --methods sgd sliding_window reservoir_replay samknn adwin --output results/tmp/synthetic-complete
 ```
 
 ADWIN monitors the errors of the unmodified SGD model. It reports alarms and
@@ -44,7 +43,7 @@ B and A blocks.
   and blank in CSV. Summary counts show how many seeds contributed to each
   mean and population standard deviation.
 
-After integrating Mahdi's loader, run the Electricity development comparison:
+Run the Electricity development comparison with the integrated loader:
 
 ```bash
 python -m eval.run_experiments --dataset electricity --electricity-path data/raw/electricity-normalized.arff
@@ -58,3 +57,10 @@ Recovery, forgetting and detection delay are defined here for synthetic runs.
 Each command writes `runs.csv` and `results.json` under
 `results/tmp/<dataset>/` by default. Choose a separate directory with
 `--output` to keep multiple runs.
+
+The [complete synthetic results](../results/synthetic-complete/) contain 50
+runs across all five methods and ten seeds (0 through 9). They were generated
+with Python 3.14, NumPy 2.5.5 and River 0.27.0. The earlier three-method results
+remain in [synthetic-baselines](../results/synthetic-baselines/).
+The protocol, results and error analysis are in
+[`report/5.1-5.3-synthetic.md`](../report/5.1-5.3-synthetic.md).

@@ -30,8 +30,33 @@ plus a controlled synthetic stream B -> A -> B -> A.
 ```
 pip install -r requirements.txt
 python -m scripts.smoke_test
-python -m pytest -q tests
+python -m pytest -q
 ```
+
+## Reproduce the Phase 2 experiments
+
+Run the complete synthetic comparison (10 seeds, 20,000 samples per seed):
+
+```bash
+python -m eval.run_experiments --methods sgd sliding_window reservoir_replay samknn adwin --output results/tmp/synthetic-complete
+```
+
+The committed synthetic results and metric definitions are described in
+[`eval/README.md`](eval/README.md). ADWIN monitors the prediction errors of
+logistic SGD without changing its learning rule.
+
+For the Electricity development experiments, place the original OpenML 151
+file in the ignored `data/raw/` directory, then run:
+
+```bash
+python -m data.run_m2 --out results/tmp/electricity-m2
+python -m data.run_m3 --out results/tmp/electricity-m3
+python -m data.run_m4 --out results/tmp/electricity-m4
+```
+
+See [`data/README.md`](data/README.md) for the source, split, and reference
+outputs. M4 uses the committed M2/M3 reference results. All Electricity
+experiments use the development prefix of the ordered stream.
 
 ## Git workflow
 * One branch per person (`pouya/...`, `mahdi/...`, `saman/...`, `sepehr/...`), merge to `main` by pull request.

@@ -50,7 +50,7 @@ def _make_model(method, n_features, cfg):
         stm = min(50, cfg.B // 2)
         if stm < 1:
             raise ValueError("SAM-kNN needs a memory budget of at least two samples")
-        return SAMKNNApprox(stm_size=stm, ltm_size=cfg.B - stm)
+        return SAMKNNApprox(stm_size=stm, ltm_size=cfg.B - stm, memory_budget=cfg.B)
 
     from core.baselines import ReservoirReplaySGD, SlidingWindowSGD
 
@@ -114,7 +114,7 @@ def run_synthetic(cfg, methods=_METHODS[:3], n_seeds=10, n_per_block=5000):
                 monitor = ADWINMonitor()
 
                 def on_step(t, x, y, y_hat, model):
-                    monitor.update(t, y_hat != y)
+                    monitor.update(t, int(y_hat != y))
 
             result = run_prequential(model, stream, on_step)
             alarms = None if monitor is None else monitor.alarms
